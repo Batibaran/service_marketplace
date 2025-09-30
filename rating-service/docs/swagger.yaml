@@ -1,0 +1,130 @@
+basePath: /
+consumes:
+- application/json
+definitions:
+  domain.CreateRatingRequest:
+    properties:
+      comment:
+        maxLength: 1000
+        type: string
+      customer_id:
+        type: string
+      rating:
+        maximum: 5
+        minimum: 1
+        type: number
+      service_provider_id:
+        type: string
+    required:
+    - customer_id
+    - rating
+    - service_provider_id
+    type: object
+  domain.Rating:
+    properties:
+      comment:
+        maxLength: 1000
+        type: string
+      created_at:
+        type: string
+      customer_id:
+        type: string
+      id:
+        type: string
+      rating:
+        maximum: 5
+        minimum: 1
+        type: number
+      service_provider_id:
+        type: string
+      updated_at:
+        type: string
+    required:
+    - customer_id
+    - rating
+    - service_provider_id
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: A service marketplace rating API that allows customers to rate service
+    providers
+  title: Rating Service API
+  version: "1.0"
+paths:
+  /ratings:
+    post:
+      consumes:
+      - application/json
+      description: Create a new rating for a service provider by a customer
+      parameters:
+      - description: Rating data
+        in: body
+        name: rating
+        required: true
+        schema:
+          $ref: '#/definitions/domain.CreateRatingRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Rating created successfully
+          schema:
+            $ref: '#/definitions/domain.Rating'
+        "400":
+          description: Invalid request data
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a new rating
+      tags:
+      - ratings
+  /ratings/{provider_id}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve the calculated average rating for a specific service provider
+      parameters:
+      - description: Service Provider ID (UUID)
+        in: path
+        name: provider_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Average rating
+          schema:
+            additionalProperties:
+              format: float64
+              type: number
+            type: object
+        "400":
+          description: Invalid provider ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get average rating for a service provider
+      tags:
+      - ratings
+produces:
+- application/json
+schemes:
+- http
+- https
+swagger: "2.0"

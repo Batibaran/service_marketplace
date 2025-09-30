@@ -1,0 +1,31 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# IDE settings and cache files
+.idea/
+.vscode/
+*.swp
+*~
+*.suo
+*.user
+*.sln
+*.cache
+
+# Go dependency directories
+vendor/
+Godeps/
+
+# Misc
+.DS_Store
+/rating-service/main
+/notification-service/main
